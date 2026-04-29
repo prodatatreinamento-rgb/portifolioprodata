@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Prodata Gestão Estratégica – 40 anos de experiência em gestão pública municipal.">
+<title>Prodata Gestão Estratégica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #050d1a;
+    --navy2: #091428;
+    --blue-mid: #0d2244;
+    --blue-accent: #1a6bdc;
+    --blue-bright: #3daaff;
+    --teal: #4dd9e0;
+    --white: #f0f6ff;
+    --muted: #6e8fba;
+    --card-bg: rgba(13,34,68,0.7);
+    --border: rgba(61,170,255,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── BACKGROUND ── */
+  .bg-mesh {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(26,107,220,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(77,217,224,0.10) 0%, transparent 55%),
+      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(13,34,68,0.6) 0%, transparent 70%);
+  }
+
+  /* ── CONTAINER ── */
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 60px 0 40px;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--blue-bright), transparent);
+  }
+
+  .logo-mark {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a6bdc, #4dd9e0, #1a6bdc);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px; font-weight: 600;
+    color: #fff;
+    letter-spacing: -1px;
+    box-shadow: 0 0 40px rgba(61,170,255,0.4), 0 0 80px rgba(61,170,255,0.15);
+    margin-bottom: 32px;
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 40px rgba(61,170,255,0.4), 0 0 80px rgba(61,170,255,0.15); }
+    50% { box-shadow: 0 0 60px rgba(61,170,255,0.7), 0 0 120px rgba(61,170,255,0.25); }
+  }
+
+  .brand-name {
+    font-size: clamp(42px, 10vw, 68px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    background: linear-gradient(135deg, #f0f6ff 30%, var(--blue-bright) 70%, var(--teal));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 4px;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .hero-tagline {
+    font-size: clamp(16px, 4vw, 22px);
+    font-weight: 300;
+    color: rgba(240,246,255,0.75);
+    line-height: 1.5;
+    max-width: 420px;
+  }
+
+  .hero-tagline strong {
+    color: var(--blue-bright);
+    font-weight: 600;
+  }
+
+  /* ── SCROLL CUE ── */
+  .scroll-cue {
+    margin-top: 48px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0.5;
+    animation: bob 2s ease-in-out infinite;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--blue-bright);
+  }
+  .scroll-cue svg { width: 20px; opacity: 0.6; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+  /* ── SECTION ── */
+  section {
+    margin-top: 80px;
+  }
+
+  .section-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(24px, 6vw, 38px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin-bottom: 24px;
+    color: var(--white);
+  }
+
+  .section-title span {
+    background: linear-gradient(90deg, var(--blue-bright), var(--teal));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 48px; height: 2px;
+    background: linear-gradient(90deg, var(--blue-bright), var(--teal));
+    border-radius: 2px;
+    margin-bottom: 32px;
+  }
+
+  /* ── CHECKLIST CARDS ── */
+  .check-list {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .check-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex; align-items: flex-start; gap: 14px;
+    backdrop-filter: blur(12px);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .check-item:hover {
+    border-color: rgba(61,170,255,0.45);
+    transform: translateX(4px);
+  }
+
+  .check-icon {
+    width: 22px; height: 22px; flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-accent), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .check-icon svg { width: 12px; fill: none; stroke: #fff; stroke-width: 2.5; }
+
+  .check-text {
+    font-size: 15px; line-height: 1.55; color: rgba(240,246,255,0.85);
+  }
+
+  /* ── MISSION / VALUES ── */
+  .mission-box {
+    background: linear-gradient(135deg, rgba(26,107,220,0.2), rgba(77,217,224,0.08));
+    border: 1px solid rgba(61,170,255,0.25);
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin-bottom: 32px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(240,246,255,0.9);
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 400px) { .values-grid { grid-template-columns: 1fr; } }
+
+  .value-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    backdrop-filter: blur(12px);
+    transition: border-color 0.3s;
+  }
+  .value-card:hover { border-color: rgba(77,217,224,0.45); }
+
+  .value-title {
+    font-size: 13px; font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .value-desc {
+    font-size: 13px; color: rgba(240,246,255,0.65); line-height: 1.5;
+  }
+
+  /* ── MODULES ── */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 380px) { .modules-grid { grid-template-columns: 1fr; } }
+
+  .module-pill {
+    background: linear-gradient(135deg, rgba(13,34,68,0.9), rgba(9,20,40,0.9));
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13px; font-weight: 600;
+    color: var(--blue-bright);
+    letter-spacing: 0.3px;
+    display: flex; align-items: center; gap: 10px;
+    backdrop-filter: blur(8px);
+    transition: background 0.3s, border-color 0.3s, transform 0.2s;
+  }
+
+  .module-pill:hover {
+    background: linear-gradient(135deg, rgba(26,107,220,0.25), rgba(13,34,68,0.9));
+    border-color: rgba(61,170,255,0.5);
+    transform: translateY(-2px);
+  }
+
+  .module-dot {
+    width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+    background: var(--teal);
+  }
+
+  /* ── PROPOSITION ── */
+  .prop-list {
+    display: flex; flex-direction: column; gap: 0;
+  }
+
+  .prop-item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px;
+    font-size: 16px; color: rgba(240,246,255,0.85);
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .prop-item:last-child { border-bottom: none; }
+  .prop-item:hover { color: var(--white); }
+
+  .prop-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--teal);
+    width: 24px; flex-shrink: 0;
+    opacity: 0.7;
+  }
+
+  /* ── STAT STRIP ── */
+  .stats-strip {
+    display: flex; gap: 0;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    margin-top: 40px;
+  }
+
+  .stat {
+    flex: 1; padding: 24px 12px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-size: clamp(26px, 6vw, 38px);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--blue-bright), var(--teal));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 11px; color: var(--muted);
+    line-height: 1.4; letter-spacing: 0.3px;
+  }
+
+  /* ── CONTACT ── */
+  .contact-stack {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .contact-row {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 16px;
+    backdrop-filter: blur(12px);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .contact-row:hover {
+    border-color: rgba(61,170,255,0.5);
+    transform: translateX(3px);
+  }
+
+  .contact-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue-accent), var(--blue-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .contact-label {
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 3px;
+  }
+
+  .contact-value {
+    font-size: 15px; font-weight: 600; color: var(--white);
+  }
+
+  .contact-sub {
+    font-size: 12px; color: var(--muted); margin-top: 2px;
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-block {
+    margin-top: 80px;
+    text-align: center;
+    padding: 60px 24px;
+    background: linear-gradient(135deg, rgba(26,107,220,0.15), rgba(77,217,224,0.05));
+    border: 1px solid rgba(61,170,255,0.2);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-block::before {
+    content: '40';
+    position: absolute; top: -20px; right: -10px;
+    font-size: 140px; font-weight: 800;
+    color: rgba(61,170,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+    font-family: 'Sora', sans-serif;
+  }
+
+  .cta-title {
+    font-size: clamp(26px, 7vw, 40px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+
+  .cta-sub {
+    font-size: 15px; color: var(--muted);
+    line-height: 1.6; margin-bottom: 32px;
+    max-width: 380px; margin-left: auto; margin-right: auto;
+  }
+
+  .cta-items {
+    display: flex; flex-direction: column; gap: 10px;
+    text-align: left;
+    max-width: 340px;
+    margin: 0 auto 36px;
+  }
+
+  .cta-item {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; color: rgba(240,246,255,0.8);
+  }
+
+  .cta-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--teal); flex-shrink: 0;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--blue-accent), var(--blue-bright));
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 36px;
+    border-radius: 40px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 8px 24px rgba(26,107,220,0.4);
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ── FADE IN ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+<div class="bg-mesh"></div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero fade-in">
+    <div class="logo-mark">PD</div>
+    <div class="brand-name">Prodata</div>
+    <div class="brand-sub">Gestão Estratégica</div>
+    <p class="hero-tagline">
+      Pensou em <strong>Gestão Pública</strong>,<br>pensou Prodata.
+    </p>
+    <div class="scroll-cue">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      Conheça mais
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-strip fade-in">
+    <div class="stat">
+      <div class="stat-num">40</div>
+      <div class="stat-label">anos de<br>experiência</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">8</div>
+      <div class="stat-label">áreas de<br>gestão</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">foco no<br>setor público</div>
+    </div>
+  </div>
+
+  <!-- POR QUE PRODATA -->
+  <section class="fade-in">
+    <div class="section-eyebrow">Diferenciais</div>
+    <div class="section-title">Por que escolher<br><span>a Prodata?</span></div>
+    <div class="divider"></div>
+    <div class="check-list">
+      <div class="check-item">
+        <div class="check-icon"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></div>
+        <div class="check-text">Consolidada no mercado – <strong>40 anos</strong> de experiência no setor público</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></div>
+        <div class="check-text">Integração com as normas brasileiras <strong>(SIAFIC)</strong></div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></div>
+        <div class="check-text"><strong>Customização</strong> para cada município</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></div>
+        <div class="check-text">Infraestrutura robusta <strong>em nuvem</strong> — performance e segurança</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></div>
+        <div class="check-text">Conformidade com a <strong>LGPD</strong></div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></div>
+        <div class="check-text">Atendimento a <strong>prefeitura, câmara, previdência, autarquia, secretarias</strong> e empresa mista</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSÃO -->
+  <section class="fade-in">
+    <div class="section-eyebrow">Missão &amp; Valores</div>
+    <div class="section-title">O que nos <span>move</span></div>
+    <div class="divider"></div>
+    <div class="mission-box">
+      "Desenvolver soluções e serviços que aumentem a eficácia da gestão pública e facilitem a vida dos usuários."
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-title">Inovação</div>
+        <div class="value-desc">Melhoria contínua dos nossos produtos</div>
+      </div>
+      <div class="value-card">
+        <div class="value-title">Foco no Cliente</div>
+        <div class="value-desc">Atendimento priorizado com qualidade e rapidez</div>
+      </div>
+      <div class="value-card">
+        <div class="value-title">Iniciativa</div>
+        <div class="value-desc">Resolução de problemas e melhorias da gestão</div>
+      </div>
+      <div class="value-card">
+        <div class="value-title">Planejamento</div>
+        <div class="value-desc">Atividades planejadas com segurança jurídica e operacional</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPOSIÇÃO DE VALOR -->
+  <section class="fade-in">
+    <div class="section-eyebrow">Proposta de Valor</div>
+    <div class="section-title">O que entregamos<br>ao <span>cliente Prodata</span></div>
+    <div class="divider"></div>
+    <div class="prop-list">
+      <div class="prop-item"><span class="prop-num">01</span>Empenho no sucesso da gestão do cliente</div>
+      <div class="prop-item"><span class="prop-num">02</span>Solução de gestão completa e integrada</div>
+      <div class="prop-item"><span class="prop-num">03</span>Uso de software livre</div>
+      <div class="prop-item"><span class="prop-num">04</span>Uso de tecnologia de ponta</div>
+    </div>
+  </section>
+
+  <!-- SIG PRODATA -->
+  <section class="fade-in">
+    <div class="section-eyebrow">Sistema Integrado</div>
+    <div class="section-title"><span>SIG Prodata</span></div>
+    <div class="divider"></div>
+    <p style="font-size:15px;color:rgba(240,246,255,0.65);line-height:1.7;margin-bottom:24px;">
+      Os módulos interrelacionados do SIG Prodata compartilham informações de forma consistente, garantindo segurança, confiabilidade e integridade dos dados.
+    </p>
+    <div class="modules-grid">
+      <div class="module-pill"><span class="module-dot"></span>Gestão Administrativa</div>
+      <div class="module-pill"><span class="module-dot"></span>Gestão Educacional</div>
+      <div class="module-pill"><span class="module-dot"></span>Gestão Financeira</div>
+      <div class="module-pill"><span class="module-dot"></span>Gestão Saúde</div>
+      <div class="module-pill"><span class="module-dot"></span>Gestão Social</div>
+      <div class="module-pill"><span class="module-dot"></span>Gestão Tributária</div>
+      <div class="module-pill"><span class="module-dot"></span>Serviços ao Cidadão</div>
+      <div class="module-pill"><span class="module-dot"></span>Sistema Gerencial</div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="fade-in">
+    <div class="section-eyebrow">Nossos Serviços</div>
+    <div class="section-title">Suporte que <span>acompanha</span></div>
+    <div class="divider"></div>
+    <div class="check-list">
+      <div class="check-item">
+        <div class="check-icon"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></div>
+        <div class="check-text"><strong>Atendimento humanizado e padronizado</strong> ao usuário do SIG Prodata</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></div>
+        <div class="check-text"><strong>Universidade Corporativa</strong> — plataforma gratuita com videoaulas e manuais do sistema</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></div>
+        <div class="check-text"><strong>Equipe de Treinamento</strong> especializada em cada módulo — online e presencial</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></div>
+        <div class="check-text"><strong>Equipe de Relacionamento</strong> que acompanha de perto a gestão de cada município</div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></div>
+        <div class="check-text"><strong>Relatórios customizados</strong> atendendo a cada exigência do cliente</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="fade-in">
+    <div class="section-eyebrow">Atendimento</div>
+    <div class="section-title">Fale com a <span>Prodata</span></div>
+    <div class="divider"></div>
+    <div class="contact-stack">
+      <a class="contact-row" href="https://www.prodata.inf.br" target="_blank" rel="noopener">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <div class="contact-label">Site oficial</div>
+          <div class="contact-value">www.prodata.inf.br</div>
+        </div>
+      </a>
+      <a class="contact-row" href="https://instagram.com/prodatagestao" target="_blank" rel="noopener">
+        <div class="contact-icon">📸</div>
+        <div>
+          <div class="contact-label">Instagram</div>
+          <div class="contact-value">@prodatagestao</div>
+        </div>
+      </a>
+      <div class="contact-row">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">VOIP — Telefone Institucional</div>
+          <div class="contact-value">62 3416-6000</div>
+          <div class="contact-sub">Seg–Sex · 08h–12h e 13h30–18h</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">🏢</div>
+        <div>
+          <div class="contact-label">Recepção</div>
+          <div class="contact-value">62 3236-1400</div>
+          <div class="contact-sub">Av. C-104, esq. C-124, Q.232 L.01 — Jardim América, Goiânia/GO</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">🎫</div>
+        <div>
+          <div class="contact-label">Central de Chamados</div>
+          <div class="contact-value">GLPI</div>
+          <div class="contact-sub">Registre e acompanhe suas solicitações</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <div class="cta-block fade-in">
+    <div class="cta-title">Faça parte<br>dessa história.</div>
+    <p class="cta-sub">Uma trajetória construída ao longo de 40 anos — ao lado de municípios que confiam em tecnologia para servir melhor.</p>
+    <div class="cta-items">
+      <div class="cta-item"><span class="cta-dot"></span>Uma empresa que conhece o setor público</div>
+      <div class="cta-item"><span class="cta-dot"></span>Um sistema pensado para sua realidade</div>
+      <div class="cta-item"><span class="cta-dot"></span>Uma equipe comprometida com resultados</div>
+    </div>
+    <a class="btn-primary" href="https://www.prodata.inf.br" target="_blank" rel="noopener">Conheça nosso sistema →</a>
+  </div>
+
+  <footer>
+    <strong style="color:var(--blue-bright)">Prodata Gestão Estratégica</strong><br>
+    Prodata Informática Ltda · Goiânia, GO<br>
+    CNPJ · www.prodata.inf.br
+  </footer>
+
+</div>
+
+<script>
+  // Intersection Observer para fade-in
+  const els = document.querySelectorAll('.fade-in');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
